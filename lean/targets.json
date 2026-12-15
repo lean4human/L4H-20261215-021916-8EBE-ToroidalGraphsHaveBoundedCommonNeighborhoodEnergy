@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-021916-8EBE-ToroidalGraphsHaveBoundedCommonNeighborhoodEnergy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8bb10bd9c84190b5b11ffead6b3d9fcaedd371457462283b4bfbacbe6d45bb47",
+      "source": {
+        "revision": "e424fc542e6a09e3505786921a3dd2de987dafc4",
+        "path": "README.md",
+        "sha256": "2891aab472ff2b00ce98b2314b5031698e80d08f67c077591d3d8a617536b3d1",
+        "authors": [
+          "Rajat Kanti Nath",
+          "Walaa Nabil Taha Fasfous",
+          "Kinkar Chandra Das",
+          "Yilun Shang"
+        ],
+        "locator": "Section 4, Conjecture 1, printed page 11, toroidal graph case. The genus-one convention is in Section 1, printed page 2.",
+        "prior_credit": "Nath, Fasfous, Das, and Shang posed Conjecture 1 and proved the toroidal commuting-graph case in Theorem 16. Jannat, Nath, and Das later gave a general edge-count bound. Lean4Human records a verified proof by jason-aelf for the genus-zero case under L4H-20261212-042907-6E28-PlanarGraphsHaveBoundedCommonNeighborhoodEnergy."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple undirected graph on $n$ vertices, with neighbor set $N(u)$ at vertex $u$. Its common-neighborhood matrix $C$ has entries $C_{uu}=0$ and $C_{uv}=|N(u)\\cap N(v)|$ for $u\\ne v$. If $\\lambda_1,\\ldots,\\lambda_n$ are the real eigenvalues of $C$ counted with algebraic multiplicity, its common-neighborhood energy is $E_{\\mathrm{CN}}(G)=\\sum_{i=1}^n|\\lambda_i|$.\n\nThe conjecture asserts that if $G$ is toroidal, then\n$$\nE_{\\mathrm{CN}}(G)\\le E_{\\mathrm{CN}}(K_n).\n$$\nHere $K_n$ is the complete graph on the same number of vertices.",
+          "title": "Nath et al.’s Conjecture 1 on common-neighborhood energy of toroidal graphs",
+          "value": "This formalizes the genus-one case of the same conjecture whose genus-zero case is recorded in Lean4Human. It relates topological graph embeddings to a spectral bound with the complete graph of the same order as benchmark."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有 $n$ 个顶点的有限简单无向图，$N(u)$ 是顶点 $u$ 的邻域。其共同邻域矩阵 $C$ 的对角元为 $C_{uu}=0$，当 $u\\ne v$ 时有 $C_{uv}=|N(u)\\cap N(v)|$。设 $\\lambda_1,\\ldots,\\lambda_n$ 为 $C$ 的实特征值，按代数重数计。共同邻域能量定义为 $E_{\\mathrm{CN}}(G)=\\sum_{i=1}^n|\\lambda_i|$。\n\n猜想断言，若 $G$ 是环面图，则\n$$\nE_{\\mathrm{CN}}(G)\\le E_{\\mathrm{CN}}(K_n).\n$$\n其中 $K_n$ 是顶点数相同的完全图。",
+          "title": "Nath 等人猜想 1 的环面图共同邻域能量上界",
+          "value": "该目标形式化同一猜想的亏格一情形。Lean4Human 已收录并证明亏格零情形。该猜想联系图的曲面嵌入与共同邻域矩阵的谱，并以同阶完全图的能量为基准。"
+        }
+      }
+    }
+  }
 }
