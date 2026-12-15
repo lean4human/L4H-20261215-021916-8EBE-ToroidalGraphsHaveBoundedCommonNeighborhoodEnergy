@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8bb10bd9c84190b5b11ffead6b3d9fcaedd371457462283b4bfbacbe6d45bb47",
-      "source": {
-        "revision": "e424fc542e6a09e3505786921a3dd2de987dafc4",
-        "path": "README.md",
-        "sha256": "2891aab472ff2b00ce98b2314b5031698e80d08f67c077591d3d8a617536b3d1",
-        "authors": [
-          "Rajat Kanti Nath",
-          "Walaa Nabil Taha Fasfous",
-          "Kinkar Chandra Das",
-          "Yilun Shang"
-        ],
-        "locator": "Section 4, Conjecture 1, printed page 11, toroidal graph case. The genus-one convention is in Section 1, printed page 2.",
-        "prior_credit": "Nath, Fasfous, Das, and Shang posed Conjecture 1 and proved the toroidal commuting-graph case in Theorem 16. Jannat, Nath, and Das later gave a general edge-count bound. Lean4Human records a verified proof by jason-aelf for the genus-zero case under L4H-20261212-042907-6E28-PlanarGraphsHaveBoundedCommonNeighborhoodEnergy."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite simple undirected graph on $n$ vertices, with neighbor set $N(u)$ at vertex $u$. Its common-neighborhood matrix $C$ has entries $C_{uu}=0$ and $C_{uv}=|N(u)\\cap N(v)|$ for $u\\ne v$. If $\\lambda_1,\\ldots,\\lambda_n$ are the real eigenvalues of $C$ counted with algebraic multiplicity, its common-neighborhood energy is $E_{\\mathrm{CN}}(G)=\\sum_{i=1}^n|\\lambda_i|$.\n\nThe conjecture asserts that if $G$ is toroidal, then\n$$\nE_{\\mathrm{CN}}(G)\\le E_{\\mathrm{CN}}(K_n).\n$$\nHere $K_n$ is the complete graph on the same number of vertices.",
@@ -38,7 +23,46 @@
           "title": "Nath 等人猜想 1 的环面图共同邻域能量上界",
           "value": "该目标形式化同一猜想的亏格一情形。Lean4Human 已收录并证明亏格零情形。该猜想联系图的曲面嵌入与共同邻域矩阵的谱，并以同阶完全图的能量为基准。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空图及至多四个顶点的简单图均可平面嵌入，故这些阶数的环面前提不成立。平面图也可以嵌入环面的圆盘内，平面否定条件精确排除亏格零。孤立顶点保留在矩阵与谱的索引中。闭区间的两个参数端点分别指定边的端点像。完全图 K₇ 达到等号。",
+        "correspondence": {
+          "conclusion": "图 G 的共同邻域能量不超过顶点数同为 n 的完全图的共同邻域能量。能量和比较均在实数中解释，允许等号。",
+          "correspondence": "Target 第 3 至 24 行给出嵌入和恰为亏格一的谓词，第 26 至 44 行构造零对角矩阵及其带重数的实谱能量，第 46 至 48 行给出全称量词和同阶完全图比较。任意 n 阶有限简单图可沿顶点双射重标号为 Fin n。重标号保留嵌入存在性并对矩阵作置换相似变换，故保留带重数的谱。https://github.com/lean4human/L4H-20261215-021916-8EBE-ToroidalGraphsHaveBoundedCommonNeighborhoodEnergy/blob/e424fc542e6a09e3505786921a3dd2de987dafc4/lean/targets/proposition/Target.lean",
+          "definitions": "顶点是有限简单无向图的顶点。共同邻域矩阵为实对称矩阵，对角元为零，非对角元数共同邻点。共同邻域能量是全部实特征值按代数重数计的绝对值之和。第 1 节第 1 至 2 页给出这些定义和超能量的严格比较。第 2 节第 2 页引理 1 引用 Alwardi 等人的完全图公式。https://mdpi-res.com/d_attachment/symmetry/symmetry-13-01651/article_deploy/symmetry-13-01651.pdf#page=1 https://mdpi-res.com/d_attachment/symmetry/symmetry-13-01651/article_deploy/symmetry-13-01651.pdf#page=2",
+          "hypotheses": "全称量化自然数 n 和 Fin n 上的任意简单图 G。唯一图类前提是存在环面嵌入且不存在平面嵌入。每个曲面嵌入以单射顶点映射和每条无向边的连续单射弧为见证，弧的内部避开所有顶点，异边只能在公共端点相交。",
+          "reviewer": "site-review-Njq9UoeJ-Jg7kC_S4chpaWxrcVz-Y1q_Ysi86oDJIRA",
+          "scope": "审查永久题号 L4H-20261215-021916-8EBE-ToroidalGraphsHaveBoundedCommonNeighborhoodEnergy 的冻结修订 1。平面图分支由既有题号 L4H-20261212-042907-6E28-PlanarGraphsHaveBoundedCommonNeighborhoodEnergy 承载。两分支的合取恢复原猜想。原文定理 16 涉及环面交换图，猜想 2 涉及有限非阿贝尔群的交换图，猜想 3 涉及完全图的不交并。https://mdpi-res.com/d_attachment/symmetry/symmetry-13-01651/article_deploy/symmetry-13-01651.pdf#page=11 https://github.com/lean4human/L4H-20261212-042907-6E28-PlanarGraphsHaveBoundedCommonNeighborhoodEnergy/blob/4b9c2bc5e5a7f1245ad6345d38b8e7c4d6da1388/lean/targets/proposition/Target.lean",
+          "source_statement": "《Common Neighborhood Energy of Commuting Graphs of Finite Groups》第 4 节印刷第 11 页的猜想 1 原文为 “A planar or toroidal graph is not CN-hyperenergetic.” 第 1 节印刷第 2 页按亏格零和一分别定义 planar 与 toroidal。本题取该猜想的环面图分支。https://mdpi-res.com/d_attachment/symmetry/symmetry-13-01651/article_deploy/symmetry-13-01651.pdf#page=11 https://mdpi-res.com/d_attachment/symmetry/symmetry-13-01651/article_deploy/symmetry-13-01651.pdf#page=2"
+        },
+        "dependencies": "Target 导入 Mathlib，使用 SimpleGraph、Fin、Fintype、unitInterval、拓扑乘积和度量球面子类型、实矩阵及 Hermitian 谱。数学对应依靠紧空间到 Hausdorff 空间的连续单射为到其像的同胚、可定向曲面亏格约定和实对称矩阵谱定理。",
+        "domains": "n 遍历自然数，G 遍历 Fin n 上的有限简单无向图。嵌入取两个复单位圆的乘积或实平面，弧参数在实闭区间零到一。共同邻域由有限集计数，矩阵、谱和比较取实数。",
+        "evidence": {
+          "audit_sha256": "1c7c2f0b7b419979454ac87d3d76a887f0739c7d878697606ff32f9a2254d40e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b813217d37517cfa4201c3eb32a3e00fbc80e7a5aedea376714090a732aa743"
+        },
+        "nonvacuity": "把整数格的横边、竖边和每个单位方格的东北向对角线按子格 x + 2y ≡ 0（模 7）商掉。商空间是环面，七个顶点类按模 7 编号，三种边给出步长 1、2、3，加上反向恰覆盖全部非零步长。这给出 K₇ 的无交叉环面嵌入。K₇ 有 21 条边而平面简单图在七个顶点时至多有 15 条，故它满足恰为亏格一的前提。",
+        "preparer": "site-publication-e424fc542e6a09e3505786921a3dd2de987dafc4",
+        "reviewer": "site-review-Njq9UoeJ-Jg7kC_S4chpaWxrcVz-Y1q_Ysi86oDJIRA",
+        "source_sha256": "2891aab472ff2b00ce98b2314b5031698e80d08f67c077591d3d8a617536b3d1",
+        "target_digest": "8bb10bd9c84190b5b11ffead6b3d9fcaedd371457462283b4bfbacbe6d45bb47"
+      },
+      "source": {
+        "authors": [
+          "Rajat Kanti Nath",
+          "Walaa Nabil Taha Fasfous",
+          "Kinkar Chandra Das",
+          "Yilun Shang"
+        ],
+        "locator": "Section 4, Conjecture 1, printed page 11, toroidal graph case. The genus-one convention is in Section 1, printed page 2.",
+        "path": "README.md",
+        "prior_credit": "Nath, Fasfous, Das, and Shang posed Conjecture 1 and proved the toroidal commuting-graph case in Theorem 16. Jannat, Nath, and Das later gave a general edge-count bound. Lean4Human records a verified proof by jason-aelf for the genus-zero case under L4H-20261212-042907-6E28-PlanarGraphsHaveBoundedCommonNeighborhoodEnergy.",
+        "revision": "e424fc542e6a09e3505786921a3dd2de987dafc4",
+        "sha256": "2891aab472ff2b00ce98b2314b5031698e80d08f67c077591d3d8a617536b3d1"
+      },
+      "state": "ready",
+      "target_digest": "8bb10bd9c84190b5b11ffead6b3d9fcaedd371457462283b4bfbacbe6d45bb47"
     }
   }
 }
